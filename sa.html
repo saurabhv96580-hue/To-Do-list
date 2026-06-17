@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+    }
+
+    .container{
+      width:320px;
+      background:#fff;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      color:#333;
+      margin-bottom:20px;
+    }
+
+    #count{
+      font-size:60px;
+      font-weight:bold;
+      color:#4CAF50;
+      margin:20px 0;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+    }
+
+    button{
+      border:none;
+      padding:12px 20px;
+      font-size:20px;
+      border-radius:10px;
+      cursor:pointer;
+      color:white;
+      transition:0.3s;
+    }
+
+    .minus{
+      background:#f44336;
+    }
+
+    .plus{
+      background:#4CAF50;
+    }
+
+    .reset{
+      background:#2196F3;
+      margin-top:15px;
+    }
+
+    button:hover{
+      transform:scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔢 Counter App</h1>
+
+    <div id="count">0</div>
+
+    <div class="buttons">
+      <button class="minus" onclick="decrement()">−</button>
+      <button class="plus" onclick="increment()">+</button>
+    </div>
+
+    <button class="reset" onclick="resetCounter()">
+      Reset
+    </button>
+  </div>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById("count");
+
+    function updateCounter(){
+      display.innerText = count;
+
+      if(count > 0){
+        display.style.color = "green";
+      } else if(count < 0){
+        display.style.color = "red";
+      } else {
+        display.style.color = "#333";
+      }
+    }
+
+    function increment(){
+      count++;
+      updateCounter();
+    }
+
+    function decrement(){
+      count--;
+      updateCounter();
+    }
+
+    function resetCounter(){
+      count = 0;
+      updateCounter();
+    }
+  </script>
+
+</body>
+</html>
